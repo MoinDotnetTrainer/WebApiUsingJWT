@@ -74,7 +74,7 @@ namespace WebApiUsingJWT.Controllers
         }
 
 
-        [Authorize]
+        [Authorize]  //action executes before action executes
         [HttpGet]
         [Route("Get")]
         public async Task<ActionResult> UsersList()
@@ -82,5 +82,16 @@ namespace WebApiUsingJWT.Controllers
             var res = await _IUserRepository.GetAllUsers();
             return Ok(res);  // HTTP 200 OK
         }
+
+
+        [Authorize]
+        [HttpGet]
+        [Route("GetData")]
+        public async Task<ActionResult> GetData()
+        {
+            var res = await _IUserRepository.GetAllUsers();
+            return Ok(res);  // HTTP 200 OK
+        }
+
     }
 }

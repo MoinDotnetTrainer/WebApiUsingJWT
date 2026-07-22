@@ -49,6 +49,17 @@ namespace WebApiUsingJWT
             };
         });
 
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy("MyPolicy",
+                    builder =>
+                    {
+                        builder.WithOrigins("http://localhost:1400")
+                               .AllowAnyHeader()
+                               .AllowAnyMethod();
+                    });
+            });  // react is runnimng 1400
+
             builder.Services.AddScoped<IUserRepository, UserRepository>();
             var app = builder.Build();
 
